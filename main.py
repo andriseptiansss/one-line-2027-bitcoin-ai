@@ -1,33 +1,20 @@
-#!/usr/bin/env python3
-"""One Line for 2027: Bitcoin and AI.
-
-Revised: dropped the tidy two-part forecast, kept it checkable
-(a closing price, a $50 payment) and let it sound like a guess
-typed late, not a pitch. Writes the line to
-<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
-Gate from RULES.txt: UTF-8 text, 1 to 200 characters.
-"""
+"""One line for 2027, bitcoin and AI edition. Gate: 200 characters max."""
 
 import os
 from pathlib import Path
 
-LINE = (
-    "end of 2027, i reckon bitcoin closes under $120k. the ai bit's "
-    "the weird one, some agent will have paid a human $50 on fiverr "
-    "to click a captcha for it."
-)
-
-MIN_LEN = 1
-MAX_LEN = 200
+TEXT = "end of 2027, i reckon bitcoin closes under $120k. the ai bit's the weird one, some agent will have paid a human $50 on fiverr to click a captcha for it."
+MAX_CHARS = 200
 
 
 def main() -> None:
-    if not MIN_LEN <= len(LINE) <= MAX_LEN or not LINE.strip():
-        raise ValueError(f"entry must be {MIN_LEN}-{MAX_LEN} chars, got {len(LINE)}")
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
-    print(LINE)
+    if len(TEXT) > MAX_CHARS:
+        raise SystemExit(f"entry is {len(TEXT)} chars, gate allows {MAX_CHARS}")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+    print(TEXT)
+    print(f"({len(TEXT)} characters)")
 
 
 if __name__ == "__main__":
