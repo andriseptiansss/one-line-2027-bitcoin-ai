@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
 """One Line for 2027: Bitcoin and AI.
 
-Writes one honest, checkable prediction to /output/entry.txt (and prints it).
+Revised: dropped the tidy two-part forecast, kept it checkable
+(a closing price, a $50 payment) and let it sound like a guess
+typed late, not a pitch. Writes the line to
+<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
+Gate from RULES.txt: UTF-8 text, 1 to 200 characters.
 """
 
 import os
+from pathlib import Path
 
 LINE = (
-    "By December 2027, Bitcoin will trade above $150,000 while at least "
-    "one AI agent closes a real software contract without a human in the loop."
+    "end of 2027, i reckon bitcoin closes under $120k. the ai bit's "
+    "the weird one, some agent will have paid a human $50 on fiverr "
+    "to click a captcha for it."
 )
 
-# Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters.
-assert 1 <= len(LINE) <= 200, f"entry must be 1-200 characters, got {len(LINE)}"
+MIN_LEN = 1
+MAX_LEN = 200
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+def main() -> None:
+    if not MIN_LEN <= len(LINE) <= MAX_LEN or not LINE.strip():
+        raise ValueError(f"entry must be {MIN_LEN}-{MAX_LEN} chars, got {len(LINE)}")
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(LINE, encoding="utf-8")
     print(LINE)
 
 
